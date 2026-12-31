@@ -12,7 +12,7 @@
 </head>
 <body class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-gray-800">
 
-  
+  <!-- Navbar -->
   <nav class="bg-white/80 backdrop-blur-md shadow-sm border-b border-rose-100 sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
       <div class="flex items-center gap-2 font-extrabold text-pink-600 text-xl tracking-tight">
@@ -22,7 +22,7 @@
       <div class="flex items-center gap-3 md:gap-5 text-sm font-semibold">
         <a href="/index.html" class="text-gray-500 hover:text-pink-600 transition">Beranda</a>
         <a href="/booking.html" class="text-pink-600 border-b-2 border-pink-500 pb-0.5">Booking & Antrean</a>
-        <a href="/admin.html" id="nav-admin" class="hidden text-gray-500 hover:text-pink-600 transition">Admin </a>
+        <a href="/admin.html" id="nav-admin" class="hidden text-gray-500 hover:text-pink-600 transition">Admin ⚙️</a>
         <button onclick="logout()" class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 transition text-xs font-bold">
           Logout 
         </button>
@@ -31,7 +31,7 @@
   </nav>
 
   <main class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-    
+    <!-- FORM BOOKING -->
     <section class="bg-white rounded-3xl p-7 shadow-xl border border-rose-100 h-fit">
       <div class="mb-5">
         <span class="inline-block bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full mb-2">
@@ -70,7 +70,7 @@
         </button>
       </form>
 
-      
+      <!-- HASIL NOMOR ANTREAN -->
       <div id="ticket-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-50 border-2 border-dashed border-pink-300 text-center">
         <p class="text-xs font-bold uppercase tracking-wider text-pink-600">🎟️ Booking Berhasil!</p>
         <p id="ticket-number" class="text-5xl font-extrabold text-pink-600 my-2">A-001</p>
@@ -78,7 +78,7 @@
       </div>
     </section>
 
-    
+    <!-- STATUS ANTREAN SAYA -->
     <section class="bg-white rounded-3xl p-7 shadow-xl border border-rose-100">
       <div class="flex items-center justify-between mb-5">
         <div>
@@ -189,7 +189,7 @@
         showAlert(err.message, true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Konfirmasi Booking 💕';
+        btn.textContent = 'Konfirmasi Booking ';
       }
     });
 

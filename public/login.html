@@ -40,7 +40,7 @@
     <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
       <div class="text-center md:text-left mb-6">
         <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-700 font-bold px-4 py-1.5 rounded-full text-xs mb-3">
-          
+        
         </div>
         <h1 class="text-3xl font-extrabold text-pink-600 tracking-tight">AntreYuk Salon ✂️</h1>
         <p class="text-sm text-gray-400 mt-1">Masuk untuk ambil nomor antreanmu</p>
@@ -125,7 +125,7 @@
       const password = document.getElementById('login-password').value;
 
       btn.disabled = true;
-      btn.textContent = 'Menghubungkan salon... ⏳';
+      btn.textContent = 'Menghubungkan salon... ';
       try {
         const res = await fetch('/api/auth/login', {
           method: 'POST',
@@ -160,7 +160,7 @@
       };
 
       btn.disabled = true;
-      btn.textContent = 'Membuat akun... ⏳';
+      btn.textContent = 'Membuat akun... ';
       try {
         const res = await fetch('/api/auth/register', {
           method: 'POST',
@@ -170,14 +170,14 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Gagal mendaftar.');
 
-        showAlert('Akun berhasil dibuat! Silakan login ');
+        showAlert('Akun berhasil dibuat! Silakan login ✨');
         document.getElementById('register-form').reset();
         setTimeout(() => toggleMode('login'), 1200);
       } catch (err) {
         showAlert(err.message, true);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Daftar Akun Baru ';
+        btn.textContent = 'Daftar Akun Baru 🌸';
       }
     });
   </script>
