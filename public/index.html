@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda - AntreYuk Salon ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-gray-800 relative overflow-x-hidden">
+
+  <div class="fixed top-20 left-5 text-3xl opacity-40 animate-bounce pointer-events-none"></div>
+  <div class="fixed bottom-20 right-5 text-3xl opacity-40 animate-pulse pointer-events-none"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white/80 backdrop-blur-md shadow-sm border-b border-rose-100 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-pink-600 text-xl tracking-tight">
+        <span class="w-9 h-9 bg-pink-100 rounded-xl flex items-center justify-center text-lg shadow-sm">✂️</span>
+        AntreYuk Salon
+      </div>
+      <div class="flex items-center gap-3 md:gap-5 text-sm font-semibold">
+        <a href="/index.html" class="text-pink-600 border-b-2 border-pink-500 pb-0.5">Beranda</a>
+        <a href="/booking.html" class="text-gray-500 hover:text-pink-600 transition">Booking & Antrean</a>
+        <a href="/admin.html" id="nav-admin" class="hidden text-gray-500 hover:text-pink-600 transition">Admin </a>
+        <span id="user-name" class="hidden sm:inline bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-xs border border-pink-100"></span>
+        <button onclick="logout()" class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 transition text-xs font-bold">
+          Logout 
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header class="max-w-5xl mx-auto px-4 pt-8">
+    <div class="bg-gradient-to-r from-pink-500 via-rose-400 to-pink-400 text-white rounded-3xl p-7 md:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden border border-white/40">
+      <div class="absolute -top-10 -left-10 w-44 h-44 bg-white/15 rounded-full blur-2xl"></div>
+      <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-rose-200/20 rounded-full blur-2xl"></div>
+
+      <div class="z-10 flex-1 text-center md:text-left">
+        <span class="inline-flex items-center gap-1.5 bg-white/25 backdrop-blur px-3.5 py-1 rounded-full text-xs font-semibold mb-3">
+           Cozy • Fresh • Aesthetic
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Cantik Lebih Mudah dengan AntreYuk Salon</h1>
+        <p class="mt-3 text-pink-50 text-sm max-w-lg leading-relaxed">Pesan layanan salon favoritmu secara online, dapatkan nomor antrean otomatis tanpa perlu menunggu lama di tempat!!</p>
+        <div class="flex flex-wrap justify-center md:justify-start items-center gap-3 mt-6">
+          <a href="/booking.html" class="px-6 py-3 rounded-2xl bg-white text-pink-600 font-bold shadow-md hover:bg-rose-50 transition transform active:scale-95 text-sm">
+            Booking Sekarang →
+          </a>
+          <div id="weather-info" class="bg-white/20 backdrop-blur px-4 py-2.5 rounded-2xl text-xs font-medium border border-white/25">
+           
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/3 max-w-[240px] z-10">
+        <img src="img/hero-salon.jpg" alt="AntreYuk Salon"
+             class="w-full h-56 object-cover rounded-2xl shadow-lg border-4 border-white transform hover:scale-105 transition duration-300"
+             onerror="this.style.display='none'">
+      </div>
+    </div>
+  </header>
+
+  <!-- Daftar Layanan -->
+  <main class="max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <span class="inline-block bg-pink-100 text-pink-600 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
+        Menu Perawatan ✨
+      </span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-rose-700">Layanan Terbaik Kami</h2>
+      <p class="text-xs text-gray-500 mt-1">Pilih perawatan favorit untuk rambut & wajahmu</p>
+    </div>
+
+    <div id="services-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="col-span-full flex flex-col items-center justify-center py-12 text-pink-400">
+        <div class="animate-spin text-3xl mb-2"></div>
+        <p class="text-sm font-semibold">Sedang memuat layanan...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white/70 backdrop-blur border-t border-rose-100 py-6 text-center text-xs text-gray-400 mt-8">
+    <p class="font-semibold text-pink-500"></p>
+    <p class="mt-1"></p>
+  </footer>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!token || !user) window.location.href = '/login.html';
+    else {
+      document.getElementById('user-name').textContent = ` ${user.name}`;
+      if (user.role === 'admin') document.getElementById('nav-admin').classList.remove('hidden');
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '/login.html';
+    }
+
+    const serviceIcons = {
+      'Potong Rambut': '💇‍♀️',
+      'Hair Styling': '🎀',
+      'Hair Treatment': '💆‍♀️',
+      'Facial': '🧖‍♀️',
+    };
+
+    async function loadServices() {
+      const container = document.getElementById('services-container');
+      try {
+        const res = await fetch('/api/services');
+        if (!res.ok) throw new Error();
+        const services = await res.json();
+        if (services.length === 0) {
+          container.innerHTML = '<p class="col-span-full text-center text-gray-500">Belum ada layanan tersedia.</p>';
+          return;
+        }
+        container.innerHTML = services.map(s => `
+          <div class="bg-white rounded-3xl p-6 shadow-md border border-rose-100 hover:shadow-xl hover:-translate-y-1 transition duration-300 text-center flex flex-col justify-between group">
+            <div>
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-pink-100 to-rose-100 rounded-2xl flex items-center justify-center text-3xl mb-4 shadow-sm group-hover:scale-110 transition">
+                ${serviceIcons[s.name] || '💅'}
+              </div>
+              <h3 class="font-bold text-lg text-gray-800">${s.name}</h3>
+              <div class="inline-block bg-rose-50 text-rose-600 font-bold px-3.5 py-1 rounded-full text-sm mt-2 border border-rose-100">
+                Rp${Number(s.price).toLocaleString('id-ID')}
+              </div>
+            </div>
+            <a href="/booking.html?service=${s.id}" class="mt-5 inline-block py-2.5 px-4 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold transition text-xs shadow-md shadow-pink-100">
+              Pilih Layanan 
+            </a>
+          </div>
+        `).join('');
+      } catch {
+        container.innerHTML = '<p class="col-span-full text-center p-4 bg-rose-100 text-rose-700 rounded-2xl text-sm font-semibold">⚠️ Gagal memuat layanan. Silakan refresh.</p>';
+      }
+    }
+
+    async function loadWeather() {
+      const el = document.getElementById('weather-info');
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-7.4167&longitude=111.1667&current_weather=true');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        el.innerHTML = `: <strong>${data.current_weather.temperature}°C</strong> `;
+      } catch {
+        el.textContent = '';
+      }
+    }
+
+    loadServices();
+    loadWeather();
+  </script>
+</body>
+</html>

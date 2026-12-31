@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking & Antrean - AntreYuk Salon ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-gray-800">
+
+  
+  <nav class="bg-white/80 backdrop-blur-md shadow-sm border-b border-rose-100 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-pink-600 text-xl tracking-tight">
+        <span class="w-9 h-9 bg-pink-100 rounded-xl flex items-center justify-center text-lg shadow-sm">✂️</span>
+        AntreYuk Salon
+      </div>
+      <div class="flex items-center gap-3 md:gap-5 text-sm font-semibold">
+        <a href="/index.html" class="text-gray-500 hover:text-pink-600 transition">Beranda</a>
+        <a href="/booking.html" class="text-pink-600 border-b-2 border-pink-500 pb-0.5">Booking & Antrean</a>
+        <a href="/admin.html" id="nav-admin" class="hidden text-gray-500 hover:text-pink-600 transition">Admin </a>
+        <button onclick="logout()" class="px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 transition text-xs font-bold">
+          Logout 
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+    
+    <section class="bg-white rounded-3xl p-7 shadow-xl border border-rose-100 h-fit">
+      <div class="mb-5">
+        <span class="inline-block bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full mb-2">
+          📅 Reservasi Online
+        </span>
+        <h1 class="text-2xl font-extrabold text-rose-700">Booking Layanan ✨</h1>
+        <p class="text-xs text-gray-500 mt-1">Pilih layanan, tanggal, dan jam kunjungan favoritmu</p>
+      </div>
+
+      <div id="alert-box" class="hidden mb-4 p-3.5 rounded-2xl text-sm font-semibold"></div>
+
+      <form id="booking-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Pilih Layanan 💇‍♀️</label>
+          <select id="service-select" required class="w-full px-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none focus:ring-4 focus:ring-rose-100 text-sm bg-white">
+            <option value="">Memuat layanan...</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Tanggal Kunjungan 🗓️</label>
+          <input type="date" id="visit-date" required class="w-full px-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none focus:ring-4 focus:ring-rose-100 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-600 mb-1">Waktu Kunjungan ⏰</label>
+          <select id="visit-time" required class="w-full px-4 py-3 rounded-2xl border-2 border-rose-100 focus:border-rose-400 focus:outline-none focus:ring-4 focus:ring-rose-100 text-sm bg-white">
+            <option value="09.00 - 10.00">09.00 - 10.00</option>
+            <option value="10.00 - 11.00">10.00 - 11.00</option>
+            <option value="11.00 - 12.00">11.00 - 12.00</option>
+            <option value="13.00 - 14.00">13.00 - 14.00</option>
+            <option value="14.00 - 15.00">14.00 - 15.00</option>
+            <option value="15.00 - 16.00">15.00 - 16.00</option>
+          </select>
+        </div>
+        <button type="submit" id="btn-book" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold transition transform active:scale-95 shadow-lg shadow-pink-200 text-sm">
+          Konfirmasi Booking 
+        </button>
+      </form>
+
+      
+      <div id="ticket-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-50 border-2 border-dashed border-pink-300 text-center">
+        <p class="text-xs font-bold uppercase tracking-wider text-pink-600">🎟️ Booking Berhasil!</p>
+        <p id="ticket-number" class="text-5xl font-extrabold text-pink-600 my-2">A-001</p>
+        <p id="ticket-detail" class="text-xs text-gray-600 font-medium"></p>
+      </div>
+    </section>
+
+    
+    <section class="bg-white rounded-3xl p-7 shadow-xl border border-rose-100">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-rose-700">Status Antrean Saya </h2>
+          <p class="text-xs text-gray-400">Pantau giliran perawatanmu secara langsung</p>
+        </div>
+        <button onclick="loadMyBookings()" class="text-xs px-3 py-1.5 rounded-xl bg-pink-100 text-pink-700 hover:bg-pink-200 font-semibold transition">
+          ↻ Refresh
+        </button>
+      </div>
+      <div id="bookings-list" class="space-y-3">
+        <p class="text-sm text-gray-400 text-center py-6">Memuat riwayat antrean...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!token) window.location.href = '/login.html';
+    if (user && user.role === 'admin') document.getElementById('nav-admin').classList.remove('hidden');
+    document.getElementById('visit-date').valueAsDate = new Date();
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '/login.html';
+    }
+
+    function showAlert(msg, isError = false) {
+      const box = document.getElementById('alert-box');
+      box.className = `mb-4 p-3.5 rounded-2xl text-sm font-semibold ${isError ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-green-50 text-green-700 border border-green-200'}`;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function badgeColor(status) {
+      if (status === 'Diproses') return 'bg-blue-100 text-blue-700 border-blue-200';
+      if (status === 'Selesai') return 'bg-green-100 text-green-700 border-green-200';
+      return 'bg-amber-100 text-amber-700 border-amber-200';
+    }
+
+    async function loadServices() {
+      const select = document.getElementById('service-select');
+      const selectedId = new URLSearchParams(window.location.search).get('service');
+      try {
+        const res = await fetch('/api/services');
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        select.innerHTML = data.map(s =>
+          `<option value="${s.id}" ${selectedId == s.id ? 'selected' : ''}>${s.name} - Rp${Number(s.price).toLocaleString('id-ID')}</option>`
+        ).join('');
+      } catch {
+        select.innerHTML = '<option value="">Gagal memuat layanan</option>';
+      }
+    }
+
+    async function loadMyBookings() {
+      const list = document.getElementById('bookings-list');
+      list.innerHTML = '<p class="text-sm text-gray-400 text-center py-4">Memuat data...</p>';
+      try {
+        const res = await fetch('/api/bookings', { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) throw new Error();
+        const rows = await res.json();
+        if (rows.length === 0) {
+          list.innerHTML = '<p class="text-sm text-gray-400 text-center py-10">Kamu belum punya booking. Yuk pesan sekarang! 🌸</p>';
+          return;
+        }
+        list.innerHTML = rows.map(b => `
+          <div class="p-4 rounded-2xl border border-rose-100 bg-rose-50/50 flex items-center justify-between gap-3 hover:shadow-sm transition">
+            <div>
+              <p class="font-extrabold text-pink-600 text-lg">${b.queue_number}</p>
+              <p class="text-sm font-semibold text-gray-800">${b.service_name}</p>
+              <p class="text-xs text-gray-500 mt-0.5">📅 ${b.visit_date} • ⏰ ${b.visit_time}</p>
+            </div>
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold border ${badgeColor(b.status)}">${b.status}</span>
+          </div>
+        `).join('');
+      } catch {
+        list.innerHTML = '<p class="text-sm text-rose-600 text-center py-4">⚠️ Gagal memuat status antrean.</p>';
+      }
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-book');
+      const service_id = document.getElementById('service-select').value;
+      const visit_date = document.getElementById('visit-date').value;
+      const visit_time = document.getElementById('visit-time').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Memproses booking... ⏳';
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ service_id, visit_date, visit_time })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Gagal booking.');
+
+        document.getElementById('ticket-number').textContent = data.queue_number;
+        document.getElementById('ticket-detail').textContent = `${data.visit_date} • ${data.visit_time} • Status: ${data.status}`;
+        document.getElementById('ticket-box').classList.remove('hidden');
+        showAlert('Yey! Booking berhasil dibuat ✨');
+        loadMyBookings();
+      } catch (err) {
+        showAlert(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Konfirmasi Booking 💕';
+      }
+    });
+
+    loadServices();
+    loadMyBookings();
+  </script>
+</body>
+</html>
